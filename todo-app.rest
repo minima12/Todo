@@ -1,0 +1,47 @@
+### GET /
+GET http://localhost:5001
+
+### Register a new user POST /auth/register
+POST http://localhost:5001/auth/register
+Content-Type: application/json
+
+{
+    "username": "sb@gmail.com",
+    "password": "123456"
+}
+
+### Login an user  POST /auth/login
+POST http://localhost:5001/auth/login
+Content-Type: application/json
+
+{
+    "username": "sb@gmail.com",
+    "password": "123456"
+}
+
+### Fetch all todos GET /todos (protected)
+GET http://localhost:5001/todos
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzU4NTM5NTY4LCJleHAiOjE3NTg2MjU5Njh9.GS1vZVx0mWMU8MbI624s9jg46nDSeCB5tTN436Jbb8Q
+
+### Create a new todo POST /todos (protected)
+POST http://localhost:5001/todos
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzU4NTM5NTY4LCJleHAiOjE3NTg2MjU5Njh9.GS1vZVx0mWMU8MbI624s9jg46nDSeCB5tTN436Jbb8Q
+Content-Type: application/json
+
+{
+    "task": "Learn REST API"
+}
+
+### Update a todo PUT /todos/:ID (protected)
+PUT http://localhost:5001/todos/2
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzU4NTM4NTE0LCJleHAiOjE3NTg2MjQ5MTR9.KDPfjhxzZlnjaLMXTo4ij_YnWj4lKgr1N7WkAMPOXKs
+Content-Type: application/json
+
+{
+    "completed": 1
+}
+
+### Delete a todo DELETE /todos/:ID (protected
+DELETE http://localhost:5001/todos/2
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzU4NTM4NTE0LCJleHAiOjE3NTg2MjQ5MTR9.KDPfjhxzZlnjaLMXTo4ij_YnWj4lKgr1N7WkAMPOXKs
+
